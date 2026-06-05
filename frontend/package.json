@@ -1,0 +1,40 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test:bdd": "VITE_SKIP_AUTH=true VITE_COVERAGE=true BDD_PORT=5199 start-server-and-test 'VITE_SKIP_AUTH=true VITE_COVERAGE=true vite --port 5199' http://localhost:5199/ cucumber-js",
+    "test:bdd:coverage": "rm -rf e2e/reports/.nyc_output e2e/reports/coverage && npm run test:bdd && nyc report --temp-dir=e2e/reports/.nyc_output --report-dir=e2e/reports/coverage --reporter=text --reporter=lcov"
+  },
+  "dependencies": {
+    "keycloak-js": "^26.2.4",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.16.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.0.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "nyc": "^18.0.0",
+    "start-server-and-test": "^3.0.6",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "vite-plugin-istanbul": "^9.0.1"
+  }
+}

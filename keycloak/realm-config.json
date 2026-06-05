@@ -1,0 +1,55 @@
+{
+  "realm": "insurance-policy",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Full access to all operations and administration" },
+      { "name": "UNDERWRITER", "description": "Create and update insurance policies" },
+      { "name": "READER", "description": "Read-only access to insurance policies" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "insurance-policy-app",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:5175/*", "http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5175", "http://localhost:5173"],
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@tinubu.com",
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "underwriter",
+      "enabled": true,
+      "email": "underwriter@tinubu.com",
+      "firstName": "Underwriter",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "underwriter", "temporary": false }],
+      "realmRoles": ["UNDERWRITER"]
+    },
+    {
+      "username": "reader",
+      "enabled": true,
+      "email": "reader@tinubu.com",
+      "firstName": "Reader",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "reader", "temporary": false }],
+      "realmRoles": ["READER"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Build outputs
+**/build/
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+.DS_Store
+*.sw?
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/test-results/
+frontend/e2e/reports/
+
+# Logs
+*.log
+
+# Local overrides
+dev-local.mk
+
+# Environment
+.env
+.env.*
